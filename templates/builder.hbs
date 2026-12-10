@@ -1,0 +1,86 @@
+<div class="ta-layout">
+  <div class="ta-picker-col">
+	<div class="ta-section-head">
+		  <h3>1. Body Base</h3>
+		  <div class="ta-mode-radios" role="radiogroup" aria-label="Body Source">
+			<label>
+			  <input type="radio" name="bodyMode" value="standard" {{#if isStandardBodies}}checked{{/if}} />
+			  Standard
+			</label>
+			<label>
+			  <input type="radio" name="bodyMode" value="alt" {{#if isAltBodies}}checked{{/if}} />
+			  Alt
+			</label>
+		  </div>
+		  <select name="bodyCategory" aria-label="Body Category">
+			<option value="__all__" {{#if allBodiesSelected}}selected{{/if}}>All Categories</option>
+			{{#each bodyCategories}}
+			  <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+			{{/each}}
+		  </select>
+		</div>
+    <div class="ta-grid">
+      {{#each bodies}}
+        <button type="button" class="ta-thumb {{#if this.active}}active{{/if}}" data-action="selectBody" data-src="{{this.src}}" title="{{this.name}}">
+          <img src="{{this.src}}" alt="{{this.name}}" loading="lazy" />
+        </button>
+      {{else}}
+        <p class="ta-empty">No images found in Bodies directory.</p>
+      {{/each}}
+    </div>
+
+    <div class="ta-section-head">
+      <h3>2. Head</h3>
+      <select name="headCategory" aria-label="Head Category">
+        <option value="__all__" {{#if allHeadsSelected}}selected{{/if}}>All Categories</option>
+        {{#each headCategories}}
+          <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+    <div class="ta-grid">
+      {{#each heads}}
+        <button type="button" class="ta-thumb {{#if this.active}}active{{/if}}" data-action="selectHead" data-src="{{this.src}}" title="{{this.name}}">
+          <img src="{{this.src}}" alt="{{this.name}}" loading="lazy" />
+        </button>
+      {{else}}
+        <p class="ta-empty">No images found in Heads directory.</p>
+      {{/each}}
+    </div>
+  </div>
+
+  <div class="ta-preview-col">
+    <div class="ta-canvas-wrap" title="Drag to move head, scroll to resize">
+      <canvas class="ta-preview"></canvas>
+    </div>
+
+    <div class="ta-sliders">
+      <label>
+        <span>Head X <strong class="ta-val-x">{{headX}}px</strong></span>
+        <input type="range" name="headX" min="-250" max="250" step="1" value="{{headX}}" />
+      </label>
+      <label>
+        <span>Head Y <strong class="ta-val-y">{{headY}}px</strong></span>
+        <input type="range" name="headY" min="-250" max="250" step="1" value="{{headY}}" />
+      </label>
+      <label>
+        <span>Head Scale <strong class="ta-val-scale">100%</strong></span>
+        <input type="range" name="headScale" min="0.2" max="2.5" step="0.02" value="{{headScale}}" />
+      </label>
+      <label>
+        <span>Head Rotation <strong class="ta-val-angle">{{headAngle}}°</strong></span>
+        <input type="range" name="headAngle" min="-180" max="180" step="1" value="{{headAngle}}" />
+      </label>
+    </div>
+
+    <label class="ta-checkbox">
+      <input type="checkbox" name="alsoSetPortrait" {{#if alsoSetPortrait}}checked{{/if}} />
+      Also update Actor portrait
+    </label>
+
+    <div class="ta-footer">
+      <button type="button" data-action="resetHead"><i class="fa-solid fa-rotate-left"></i> Reset Head</button>
+      <button type="button" class="ta-save" data-action="saveToken"><i class="fa-solid fa-check"></i> Save to {{actorName}}</button>
+    </div>
+  </div>
+</div>

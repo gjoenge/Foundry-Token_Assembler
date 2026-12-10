@@ -1,0 +1,165 @@
+.token-assembler .ta-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.token-assembler .ta-section-head h3 {
+  margin: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.token-assembler .ta-section-head select {
+  max-width: 180px;
+  font-size: 12px;
+  padding: 2px 6px;
+}
+
+.token-assembler .ta-layout {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 12px;
+  padding: 10px;
+}
+
+.token-assembler .ta-picker-col h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.token-assembler .ta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 6px;
+  margin-bottom: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+}
+
+.token-assembler .ta-thumb {
+  aspect-ratio: 1 / 1;
+  min-height: 92px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+}
+
+.token-assembler .ta-thumb.active {
+  border-color: #ff6400;
+  background: rgba(255, 100, 0, 0.18);
+}
+
+.token-assembler .ta-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: none;
+}
+
+.token-assembler .ta-canvas-wrap {
+  width: 280px;
+  height: 280px;
+  margin: 0 auto 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-image:
+    linear-gradient(45deg, #2a2a2a 25%, transparent 25%),
+    linear-gradient(-45deg, #2a2a2a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2a2a2a 75%),
+    linear-gradient(-45deg, transparent 75%, #2a2a2a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  cursor: grab;
+}
+
+.token-assembler .ta-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.token-assembler canvas.ta-preview {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.token-assembler .ta-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.token-assembler .ta-sliders label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+.token-assembler .ta-sliders label span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.token-assembler .ta-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.token-assembler .ta-footer {
+  display: flex;
+  gap: 8px;
+}
+
+.token-assembler .ta-footer button {
+  flex: 1;
+}
+
+.token-assembler .ta-save {
+  background: #2e6f40;
+  color: #fff;
+  font-weight: 600;
+}
+.window-header .token-assembler-btn.ta-icon-only {
+  padding: 0 6px;
+  min-width: 24px;
+  justify-content: center;
+}
+.token-assembler .ta-mode-radios {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.token-assembler .ta-mode-radios label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  cursor: pointer;
+}
+.window-header .token-assembler-btn.ta-icon-only,
+.window-header .token-assembler-token-cfg-btn.ta-icon-only {
+  padding: 0 6px;
+  min-width: 24px;
+  justify-content: center;
+}
+.ta-player-token-config .window-header [data-action="toggleControls"],
+.ta-player-token-config .window-header [data-action="copyUuid"],
+.ta-player-token-config .controls-dropdown {
+  display: none !important;
+}
