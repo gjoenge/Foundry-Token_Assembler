@@ -1,0 +1,25 @@
+{
+  "id": "token-assembler",
+  "title": "Token Assembler",
+  "description": "Combine body and head graphics into custom actor tokens.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors":
+    {
+      "name": "Xiurhn",
+      "flags": {}
+    },
+  "scripts": [
+    "scripts/token-assembler.js"
+  ],
+  "styles": [
+    "styles/token-assembler.css"
+  ],
+  "flags": {
+  },
+  "manifest": "https://raw.githubusercontent.com/gjoenge/Foundry-Token_Assembler/main/module.json",
+  "download": "https://raw.githubusercontent.com/gjoenge/Foundry-Token_Assembler/main/dist/token-assembler.zip"
+}
